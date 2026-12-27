@@ -13,7 +13,7 @@ module WordsCounted
     #  # => ['but', 'some', 'of', 'us', 'are', 'looking', 'at', 'the', 'stars']
 
     # Default tokenisation strategy
-    TOKEN_REGEXP = /[\p{Alpha}\-']+/
+    TOKEN_REGEXP = /(?:[\p{Alpha}\-']|(?<=\p{Alpha})’(?=\p{Alpha}))+/
 
     # Initialises state with the string to be tokenised.
     #
