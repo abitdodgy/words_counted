@@ -32,8 +32,8 @@ module WordsCounted
           expect(tokens).to eq(%w[bust 'em it's jim's gang])
         end
 
-        it "keeps typographic apostrophes inside words" do
-          tokens = Tokeniser.new("L’Unesco et l’abandon ‘quoted’").tokenise
+        it 'keeps typographic apostrophes inside words' do
+          tokens = Tokeniser.new('L’Unesco et l’abandon ‘quoted’').tokenise
           expect(tokens).to eq(%w[l’unesco et l’abandon quoted])
         end
 
@@ -59,8 +59,8 @@ module WordsCounted
             expect(tokens).to eq(%w[that was trevor])
           end
 
-          it "can exclude a word containing a typographic apostrophe" do
-            tokens = Tokeniser.new("L’Unesco à Paris").tokenise(exclude: "l’unesco")
+          it 'can exclude a word containing a typographic apostrophe' do
+            tokens = Tokeniser.new('L’Unesco à Paris').tokenise(exclude: 'l’unesco')
             expect(tokens).to eq(%w[à paris])
           end
 
