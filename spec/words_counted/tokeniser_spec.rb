@@ -32,6 +32,11 @@ module WordsCounted
           expect(tokens).to eq(%w[bust 'em it's jim's gang])
         end
 
+        it 'keeps typographic apostrophes inside words' do
+          tokens = Tokeniser.new('L’Unesco et l’abandon ‘quoted’').tokenise
+          expect(tokens).to eq(%w[l’unesco et l’abandon quoted])
+        end
+
         it "does not split on unicode chars" do
           tokens = Tokeniser.new("Bayrūt").tokenise
           expect(tokens).to eq(%w[bayrūt])
@@ -52,6 +57,11 @@ module WordsCounted
           it "it accepts a string filter" do
             tokens = tokeniser.tokenise(exclude: "magnificent")
             expect(tokens).to eq(%w[that was trevor])
+          end
+
+          it 'can exclude a word containing a typographic apostrophe' do
+            tokens = Tokeniser.new('L’Unesco à Paris').tokenise(exclude: 'l’unesco')
+            expect(tokens).to eq(%w[à paris])
           end
 
           it "accepts a string filter with multiple space-delimited tokens" do
